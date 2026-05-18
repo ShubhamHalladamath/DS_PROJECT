@@ -1,0 +1,46 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      server:
+        webflux:
+          routes:
+
+            - id: addition-service
+              uri: lb://ADDITION
+              predicates:
+                - Path=/api/add/**
+
+            - id: division-service
+              uri: lb://DIVISION
+              predicates:
+                - Path=/api/div/**
+
+            - id: multiplication-service
+              uri: lb://MULTIPLICATION
+              predicates:
+                - Path=/api/multiply/**
+
+            - id: auth-history-service
+              uri: lb://AUTH
+              predicates:
+                - Path=/api/auth/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,17 @@
+services:
+
+  addition:
+
+    build: .
+
+    environment:
+
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:
+        http://localhost:8761/eureka
+
+    networks:
+      - ds-network
+
+networks:
+
+  ds-network:
